@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Librerías PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="main-wrapper">
+
+    <!-- FORMULARIO -->
+    <div class="form-box">
+        <h2>Crear Curriculum</h2>
+
+        <input type="text" id="inNombre" placeholder="Nombre completo" oninput="updateCV()">
+        <input type="text" id="inPuesto" placeholder="Profesión / Cargo" oninput="updateCV()">
+        <input type="email" id="inEmail" placeholder="Correo electrónico" oninput="updateCV()">
+        <input type="text" id="inTelefono" placeholder="Teléfono" oninput="updateCV()">
+        <input type="text" id="inDireccion" placeholder="Dirección" oninput="updateCV()">
+
+        <label>Foto de perfil:</label>
+        <input type="file" id="inFoto" accept="image/*" onchange="loadImage(event)">
+
+        <textarea id="inEducacion" placeholder="Educación..." oninput="updateCV()"></textarea>
+        <textarea id="inExperiencia" placeholder="Experiencia laboral..." oninput="updateCV()"></textarea>
+        <textarea id="inHabilidades" placeholder="Habilidades..." oninput="updateCV()"></textarea>
+        <textarea id="inIdiomas" placeholder="Idiomas..." oninput="updateCV()"></textarea>
+
+        <button id="btnDownload">Generar PDF</button>
+    </div>
+
+    <!-- CV -->
+    <div class="cv-container" id="cv-template">
+
+        <div class="cv-header">
+            <img id="outFoto" class="profile-pic" src="" alt="">
+            <div>
+                <h1 id="outNombre">Tu Nombre</h1>
+                <span id="outPuesto">Tu Profesión</span>
+            </div>
+        </div>
+
+        <div class="cv-section">
+            <h3>Información de Contacto</h3>
+            <p><strong>Email:</strong> <span id="outEmail">correo@ejemplo.com</span></p>
+            <p><strong>Teléfono:</strong> <span id="outTelefono">0000-0000</span></p>
+            <p><strong>Dirección:</strong> <span id="outDireccion">Tu ciudad, tu país</span></p>
+        </div>
+
+        <div class="cv-section">
+            <h3>Educación</h3>
+            <p id="outEducacion">Agrega tu formación académica.</p>
+        </div>
+
+        <div class="cv-section">
+            <h3>Experiencia Laboral</h3>
+            <p id="outExperiencia">Describe tu experiencia laboral.</p>
+        </div>
+
+        <div class="cv-section">
+            <h3>Habilidades</h3>
+            <p id="outHabilidades">Lista tus habilidades.</p>
+        </div>
+
+        <div class="cv-section">
+            <h3>Idiomas</h3>
+            <p id="outIdiomas">Idiomas que dominas.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="function.js"></script>
+</body>
+</html>
